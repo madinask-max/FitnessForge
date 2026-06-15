@@ -43,12 +43,14 @@ class TriviaNotifier {
     await plugin.initialize(initSettings);
 
     tz_data.initializeTimeZones();
-    try {
-      final raw = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(raw));
-    } catch (_) {
-      tz.setLocalLocation(tz.getLocation('UTC'));
-    }
+   try {
+  final tzInfo = await FlutterTimezone.getLocalTimezone();
+  tz.setLocalLocation(
+    tz.getLocation(tzInfo.identifier),
+  );
+} catch (_) {
+  tz.setLocalLocation(tz.getLocation('UTC'));
+}
 
     final loc = tz.local;
     final now = tz.TZDateTime.now(loc);

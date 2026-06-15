@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:majurun/core/icons/phosphor_compat.dart';
 import 'package:majurun/core/services/remote_config_service.dart';
 
 /// Engagement E3 — live-cheers overlay shown on the congratulations screen.

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:majurun/core/icons/phosphor_compat.dart';
 import 'package:majurun/core/constants/asset_urls.dart';
 import 'package:majurun/modules/profile/presentation/widgets/pro_badge_frame.dart';
 

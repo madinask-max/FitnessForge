@@ -59,8 +59,10 @@ Future<void> main() async {
     try {
       // Use flutter_timezone to get the exact location name (e.g. 'Asia/Kuala_Lumpur')
       // instead of manual offset guessing. This handles DST and regional nuances correctly.
-      final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(currentTimeZone));
+      //final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+      final currentTimeZone = await FlutterTimezone.getLocalTimezone();
+      final String timeZoneName = currentTimeZone.identifier;
+      tz.setLocalLocation(tz.getLocation(timeZoneName));
     } catch (_) {
       // Fallback: Use a basic offset guess if the plugin fails
       final offset = DateTime.now().timeZoneOffset.inHours;
@@ -226,10 +228,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         // Restore active training plan progress from Firestore
         trainingService.loadProgress().ignore();
         // Initialize notifications + schedule default daily notifications
-        PushNotificationService().initialize().then((_) {
-          PushNotificationService().scheduleDefaultNotifications();
-          EngagementService.maybeRun(user.uid); // engagement addons — isolated
-        });
+        // PushNotificationService().initialize().then((_) {
+        //   PushNotificationService().scheduleDefaultNotifications();
+        //   EngagementService.maybeRun(user.uid); // engagement addons — isolated
+        // });
         // Auto-sync run history from health apps on first install (silent)
         HealthSyncService().autoSyncOnFirstInstall();
         // Upload any runs saved offline while the device had no connectivity

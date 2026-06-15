@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:majurun/core/icons/phosphor_compat.dart';
 import 'package:majurun/core/services/remote_config_service.dart';
 import 'package:majurun/core/services/subscription_service.dart';
 

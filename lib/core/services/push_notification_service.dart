@@ -812,17 +812,23 @@ class PushNotificationService {
   Future<void> _initTimezone() async {
     if (_tzInitialized) return;
     tz_data.initializeTimeZones();
-    final String rawTz = await FlutterTimezone.getLocalTimezone();
-    final String localTz = _normalizeTimezone(rawTz);
-    try {
-      tz.setLocalLocation(tz.getLocation(localTz));
-    } catch (_) {
-      // Fallback to UTC if the timezone name is unrecognised
-      tz.setLocalLocation(tz.getLocation('UTC'));
-      debugPrint('⚠️ Unknown timezone "$localTz", falling back to UTC');
-    }
+
+// final rawTz = await FlutterTimezone.getLocalTimezone();
+// final String timeZone = rawTz.identifier;
+
+try {
+  final currentTimeZone = await FlutterTimezone.getLocalTimezone();
+  final String timeZoneName = currentTimeZone.identifier;
+
+  tz.setLocalLocation(tz.getLocation(timeZoneName));
+  debugPrint('🕐 Timezone set to: $timeZoneName');
+} catch (_) {
+  tz.setLocalLocation(tz.getLocation('UTC'));
+  debugPrint('⚠️ Unknown timezone, falling back to UTC');
+}
+
     _tzInitialized = true;
-    debugPrint('🕐 Timezone set to: $localTz');
+    debugPrint('🕐 Timezone initialized successfully');
   }
 
   /// Map deprecated/legacy IANA timezone names to their current equivalents.

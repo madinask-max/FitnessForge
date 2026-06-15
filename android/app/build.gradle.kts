@@ -54,46 +54,27 @@ android {
     }
 
     signingConfigs {
-        // Shared debug keystore — same SHA on every machine, registered once in Firebase.
-        // Committed to repo at android/debug.keystore (safe: debug only, not production).
-        getByName("debug") {
-            storeFile = rootProject.file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-
-        // Release signing config — loaded from key.properties (not committed).
-        // FAIL CLOSED: if key.properties is missing, throw immediately rather than
-        // silently signing a production build with the debug keystore.
-        create("release") {
-            val keystorePropertiesFile = rootProject.file("key.properties")
-            require(keystorePropertiesFile.exists()) {
-                "key.properties not found. Release builds require a production keystore. " +
-                "Supply key.properties or run a debug build instead."
-            }
-            val keystoreProperties = Properties()
-            keystoreProperties.load(keystorePropertiesFile.inputStream())
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-        }
+    getByName("debug") {
+        storeFile = rootProject.file("debug.keystore")
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
     }
 
-    buildTypes {
-        release {
-            signingConfig = signingConfigs.getByName("release")
-
-            // Enable ProGuard/R8 for release builds
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
+    create("release") {
+        
     }
+}
+buildTypes {
+    getByName("release") {
+        signingConfig = signingConfigs.getByName("release")
+    }
+
+    getByName("debug") {
+        // IMPORTANT: no signing config here
+        signingConfig = signingConfigs.getByName("debug")
+    }
+}
 }
 
 flutter {
